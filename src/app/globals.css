@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+:root {
+  --mp-ink: #233651;
+  --mp-navy: #2a4a82;
+  --mp-blue: #386bc0;
+  --mp-mist: #6c96da;
+  --mp-cream: #e3ddbc;
+  --mp-paper: #f2f5fa;
+  --mp-deep: #152238;
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-figtree);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--mp-deep);
+  color: var(--mp-cream);
+  font-family: var(--font-manrope), sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-figtree), sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+button {
+  font: inherit;
+}
+
+.stage {
+  position: relative;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(100%, 0, 0);
+  transition: transform 0.92s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+  box-shadow: -28px 0 80px rgba(15, 24, 40, 0.35);
+}
+
+.sheet.is-on {
+  transform: translate3d(0, 0, 0);
+  z-index: 3;
+}
+
+.sheet.is-under {
+  transform: translate3d(0, 0, 0);
+  z-index: 1;
+  box-shadow: none;
+}
+
+.sheet.is-wait {
+  transform: translate3d(100%, 0, 0);
+  z-index: 4;
+}
+
+.grain {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+.theme-deep {
+  background: #152238;
+  color: #e3ddbc;
+}
+.theme-navy {
+  background: #2a4a82;
+  color: #f2f5fa;
+}
+.theme-paper {
+  background: #eef2f8;
+  color: #233651;
+}
+.theme-ink {
+  background: #233651;
+  color: #e3ddbc;
+}
+.theme-blue {
+  background: #386bc0;
+  color: #f4f7fc;
+}
+.theme-cream {
+  background: #e6e1c8;
+  color: #233651;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    transition: none;
+  }
+}
+
+@media print {
+  html,
+  body {
+    overflow: visible !important;
+    height: auto !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .hud {
+    display: none !important;
+  }
+
+  .stage {
+    height: auto;
+    overflow: visible;
+  }
+
+  .sheet {
+    position: relative !important;
+    transform: none !important;
+    box-shadow: none !important;
+    height: 100vh;
+    page-break-after: always;
+    break-after: page;
+  }
+}
