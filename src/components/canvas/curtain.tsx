@@ -32,9 +32,7 @@ const panels: Panel[] = [
     shape: "cover",
     node: (
       <div className="max-w-[640px]">
-        <div className="inline-flex rounded-2xl bg-white px-4 py-3">
-          <Logo size="md" />
-        </div>
+        <Logo size="md" />
         <h1 className="mt-8 text-[clamp(36px,5.4vw,64px)] leading-[1.08]">
           Planejamento do painel interno
         </h1>
@@ -309,9 +307,7 @@ export function Curtain() {
       <div className="grain z-10" />
       {index !== 0 ? (
         <div className="hud pointer-events-none absolute top-0 left-0 z-20 px-6 py-5">
-          <div className="rounded-2xl bg-white/90 px-3 py-2">
-            <Logo size="sm" />
-          </div>
+          <Logo size="sm" />
         </div>
       ) : null}
       <div className="hud pointer-events-none absolute right-0 bottom-0 left-0 z-20 flex items-end justify-between px-6 py-5 text-[13px] text-[#e3ddbc]">
