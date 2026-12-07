@@ -13,9 +13,9 @@ const figtree = Figtree({
 });
 
 export const metadata: Metadata = {
-  title: "Planejamento interno · MovingPay",
+  title: "Painel Interno MovingPay · Resumo do Projeto",
   description:
-    "Painel interno da operação: cliente, TPV, Chatwoot, GitHub e Jira.",
+    "Reunião de alinhamento — 07/12/2026. Objetivo, requisitos, telas e parâmetros de avaliação.",
 };
 
 export default function RootLayout({

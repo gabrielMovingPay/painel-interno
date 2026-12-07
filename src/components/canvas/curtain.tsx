@@ -25,20 +25,54 @@ type Panel = {
   node: ReactNode;
 };
 
+function PairGrid({ items }: { items: [string, string][] }) {
+  return (
+    <div className="mt-8 grid w-full gap-x-14 gap-y-5 sm:grid-cols-2">
+      {items.map(([title, body]) => (
+        <div key={title} className="border-t border-current/20 pt-3">
+          <p className="text-[16px] leading-snug">{title}</p>
+          <p className="mt-1.5 text-[15px] leading-relaxed opacity-80">{body}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const screens: [string, string][] = [
+  ["Dashboard", "Visão geral dos indicadores da operação."],
+  ["Pull Requests", "Acompanhamento de PRs e revisões."],
+  ["Agenda", "Organização das demandas e prioridades."],
+  ["Devs", "Acompanhamento das demandas técnicas."],
+  ["Clientes", "Monitoramento da saúde das subs."],
+  ["Jira", "Gestão de demandas e entregas."],
+  ["War Room", "Monitoramento de situações críticas."],
+  ["Fluxo de demandas", "Acompanhamento da abertura até a entrega."],
+];
+
+const metrics: [string, string][] = [
+  ["Saúde do cliente", "Chamados, último contato e criticidade."],
+  ["Desenvolvimento", "Tempo de merge, PRs e revisões pendentes."],
+  ["Demandas", "Prazo, responsável, criticidade e status."],
+  ["Integrações", "Confiabilidade e atualização dos dados."],
+  ["Usabilidade", "Clareza, navegação e facilidade de utilização."],
+];
+
 const panels: Panel[] = [
   {
     theme: "deep",
     fog: "227,221,188",
     shape: "cover",
     node: (
-      <div className="max-w-[640px]">
+      <div className="max-w-[680px]">
         <Logo size="md" />
-        <h1 className="mt-8 text-[clamp(36px,5.4vw,64px)] leading-[1.08]">
-          Planejamento do painel interno
+        <p className="mt-10 text-[14px] tracking-[0.18em] text-[#e3ddbc]/70 uppercase">
+          Reunião de alinhamento — 07/12/2026
+        </p>
+        <h1 className="mt-4 text-[clamp(36px,5.4vw,64px)] leading-[1.08]">
+          Painel Interno MovingPay
         </h1>
-        <p className="mt-6 max-w-[520px] text-[18px] leading-relaxed text-[#e3ddbc]/80">
-          Juntar TPV, Chatwoot, GitHub e Jira numa tela. Só o que a empresa já
-          usa.
+        <p className="mt-5 max-w-[520px] text-[20px] leading-relaxed text-[#e3ddbc]/80">
+          Resumo do projeto
         </p>
       </div>
     ),
@@ -48,15 +82,18 @@ const panels: Panel[] = [
     fog: "56,107,192",
     shape: "split",
     node: (
-      <div className="max-w-[640px]">
-        <h2 className="text-[clamp(32px,4vw,46px)] leading-[1.12]">Hoje</h2>
-        <div className="mt-6 space-y-3 text-[18px] leading-relaxed text-[#233651]/85">
-          <p>WhatsApp no Chatwoot.</p>
-          <p>Volume no TPV.</p>
-          <p>Demanda no Jira.</p>
-          <p>Código no GitHub.</p>
-          <p>Os dados não aparecem juntos.</p>
-        </div>
+      <div className="max-w-[680px]">
+        <p className="text-[14px] tracking-[0.16em] text-[#386bc0] uppercase">
+          01 · Objetivo
+        </p>
+        <h2 className="mt-3 text-[clamp(32px,4vw,46px)] leading-[1.12]">
+          Um único painel
+        </h2>
+        <p className="mt-6 text-[18px] leading-relaxed text-[#233651]/85">
+          Centralizar informações operacionais, comerciais, de atendimento e
+          desenvolvimento em um único painel, facilitando o acompanhamento dos
+          clientes, a identificação de gargalos e a tomada de decisões.
+        </p>
       </div>
     ),
   },
@@ -65,23 +102,29 @@ const panels: Panel[] = [
     fog: "242,245,250",
     shape: "band",
     node: (
-      <div className="grid w-full max-w-[900px] gap-12 md:grid-cols-2">
-        <div>
-          <h2 className="text-[clamp(28px,3.6vw,40px)] leading-[1.12]">O que é</h2>
-          <p className="mt-5 text-[17px] leading-relaxed text-white/85">
-            Painel interno. Lê as APIs do Chatwoot, GitHub, Jira e da fonte de
-            TPV. Poucas métricas. Cada uma com um responsável.
-          </p>
-        </div>
-        <div>
-          <h2 className="text-[clamp(28px,3.6vw,40px)] leading-[1.12]">
-            O que não é
-          </h2>
-          <p className="mt-5 text-[17px] leading-relaxed text-white/85">
-            Não substitui Chatwoot, Jira ou GitHub. Não é ERP. Sem IA neste
-            trimestre.
-          </p>
-        </div>
+      <div className="w-full max-w-[820px]">
+        <p className="text-[14px] tracking-[0.16em] text-[#e3ddbc]/70 uppercase">
+          02 · Principais requisitos
+        </p>
+        <h2 className="mt-3 text-[clamp(28px,3.6vw,42px)] leading-[1.12]">
+          O que o painel precisa fazer
+        </h2>
+        <ol className="mt-8 space-y-3.5 text-[17px] leading-relaxed text-white/90">
+          {[
+            "Integração com GitHub e Jira.",
+            "Monitoramento da saúde dos clientes.",
+            "Acompanhamento de demandas, prazos e responsáveis.",
+            "Identificação de problemas críticos e recorrentes.",
+            "Cruzamento e atualização automatizada das informações.",
+          ].map((item, i) => (
+            <li key={item} className="flex gap-4">
+              <span className="w-7 shrink-0 text-[13px] text-[#e3ddbc]/60">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ol>
       </div>
     ),
   },
@@ -90,17 +133,14 @@ const panels: Panel[] = [
     fog: "35,54,81",
     shape: "ring",
     node: (
-      <div className="max-w-[640px]">
-        <h2 className="text-[clamp(32px,4vw,46px)] leading-[1.12]">
-          Saúde do cliente
+      <div className="w-full max-w-[960px]">
+        <p className="text-[14px] tracking-[0.16em] text-[#386bc0] uppercase">
+          03 · Telas previstas
+        </p>
+        <h2 className="mt-3 text-[clamp(28px,3.6vw,42px)] leading-[1.12]">
+          Superfícies da operação
         </h2>
-        <p className="mt-5 text-[18px] leading-relaxed text-[#233651]/85">
-          TPV dos últimos 30 dias, tickets parados e último contato. Semáforo
-          com regra combinada: ok, atenção ou risco.
-        </p>
-        <p className="mt-5 text-[16px] text-[#2a4a82]">
-          Fontes: Chatwoot, TPV e cadastro.
-        </p>
+        <PairGrid items={screens} />
       </div>
     ),
   },
@@ -109,13 +149,14 @@ const panels: Panel[] = [
     fog: "108,150,218",
     shape: "slabs",
     node: (
-      <div className="max-w-[640px]">
-        <h2 className="text-[clamp(32px,4vw,46px)] leading-[1.12]">TPV</h2>
-        <p className="mt-5 text-[18px] leading-relaxed text-[#e3ddbc]/80">
-          Volume do período, comparação com o período anterior e lista de
-          clientes que caíram. Usa a fonte que já existe. Limiar de alerta a
-          combinar, por exemplo queda de 20% em 30 dias.
+      <div className="w-full max-w-[960px]">
+        <p className="text-[14px] tracking-[0.16em] text-[#6c96da] uppercase">
+          04 · Parâmetros de avaliação
         </p>
+        <h2 className="mt-3 text-[clamp(28px,3.6vw,42px)] leading-[1.12]">
+          Como medir cada requisito
+        </h2>
+        <PairGrid items={metrics} />
       </div>
     ),
   },
@@ -124,33 +165,29 @@ const panels: Panel[] = [
     fog: "227,221,188",
     shape: "cut",
     node: (
-      <div className="max-w-[640px]">
-        <h2 className="text-[clamp(32px,4vw,46px)] leading-[1.12]">Chatwoot</h2>
-        <p className="mt-5 text-[18px] leading-relaxed text-white/85">
-          Fila, tempo da primeira resposta e tags. Entra na saúde do cliente.
-          Tags no começo são manuais.
+      <div className="max-w-[720px]">
+        <p className="text-[14px] tracking-[0.16em] text-white/70 uppercase">
+          05 · Pontos para alinhamento
         </p>
-      </div>
-    ),
-  },
-  {
-    theme: "paper",
-    fog: "42,74,130",
-    shape: "bars",
-    node: (
-      <div className="grid w-full max-w-[900px] gap-12 md:grid-cols-2">
-        <div>
-          <h2 className="text-[clamp(28px,3.6vw,40px)]">GitHub</h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-[#233651]/85">
-            PRs abertos, tempo até o merge e PRs sem review.
-          </p>
-        </div>
-        <div>
-          <h2 className="text-[clamp(28px,3.6vw,40px)]">Jira</h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-[#233651]/85">
-            Itens concluídos, itens parados, bugs e melhorias.
-          </p>
-        </div>
+        <h2 className="mt-3 text-[clamp(32px,4vw,46px)] leading-[1.12]">
+          O que precisa ser decidido
+        </h2>
+        <ol className="mt-8 space-y-3.5 text-[17px] leading-relaxed text-white/90">
+          {[
+            "Validar os requisitos e as telas propostas.",
+            "Definir os indicadores e seus critérios de avaliação.",
+            "Estabelecer as regras de criticidade.",
+            "Validar os acessos às APIs.",
+            "Definir prioridades e cronograma de implementação.",
+          ].map((item, i) => (
+            <li key={item} className="flex gap-4">
+              <span className="w-7 shrink-0 text-[13px] text-[#e3ddbc]/70">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ol>
       </div>
     ),
   },
@@ -159,58 +196,17 @@ const panels: Panel[] = [
     fog: "56,107,192",
     shape: "frame",
     node: (
-      <div className="max-w-[640px]">
-        <h2 className="text-[clamp(32px,4vw,46px)] leading-[1.12]">
-          Cruzamento
-        </h2>
-        <p className="mt-5 text-[18px] leading-relaxed text-[#e3ddbc]/85">
-          Exemplo: cliente com TPV em queda, tickets abertos e bugs no Jira.
-          Aí se olha essa conta na semana.
+      <div className="max-w-[680px]">
+        <p className="text-[14px] tracking-[0.16em] text-[#e3ddbc]/70 uppercase">
+          06 · Resultado esperado
         </p>
-      </div>
-    ),
-  },
-  {
-    theme: "cream",
-    fog: "56,107,192",
-    shape: "band",
-    node: (
-      <div className="w-full max-w-[900px]">
-        <h2 className="text-[clamp(32px,4vw,44px)]">Ordem</h2>
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["Duas semanas", "Acessos, lista de métricas e uma tela no ar."],
-            ["Mês 1", "Chatwoot e saúde do cliente."],
-            ["Mês 2", "TPV, junto com os tickets."],
-            ["Mês 3", "GitHub e Jira."],
-          ].map(([t, d]) => (
-            <div key={t}>
-              <p className="text-[14px] text-[#386bc0]">{t}</p>
-              <p className="mt-2 text-[16px] leading-relaxed">{d}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    ),
-  },
-  {
-    theme: "navy",
-    fog: "227,221,188",
-    shape: "slabs",
-    node: (
-      <div className="max-w-[640px]">
-        <h2 className="text-[clamp(32px,4vw,44px)] leading-[1.12]">
-          Primeiros 30 dias
+        <h2 className="mt-3 text-[clamp(32px,4vw,46px)] leading-[1.12]">
+          Visão centralizada da operação
         </h2>
-        <ol className="mt-8 space-y-3 text-[17px] leading-relaxed text-white/85">
-          <li>Pedir acesso de leitura nas quatro fontes.</li>
-          <li>Definir as métricas.</li>
-          <li>Colocar o Chatwoot no painel.</li>
-          <li>Reunião de 20 minutos por semana, com um responsável.</li>
-        </ol>
-        <p className="mt-8 text-[16px] text-[#e3ddbc]/75">
-          Previsão só depois, com histórico. Queda de TPV ou aumento de
-          tickets. Sem prever feature ou bug.
+        <p className="mt-6 text-[18px] leading-relaxed text-[#e3ddbc]/85">
+          Disponibilizar uma visão centralizada e estratégica da operação da
+          MovingPay, permitindo identificar problemas antecipadamente, melhorar
+          a priorização das demandas e apoiar as decisões internas.
         </p>
       </div>
     ),

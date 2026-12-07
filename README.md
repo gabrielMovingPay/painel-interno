@@ -1,11 +1,13 @@
-# Clawus Central
+# Painel Interno MovingPay
 
-Apresentação interna do painel da operação: cliente, TPV, Chatwoot, GitHub e Jira.
+Apresentação da reunião de alinhamento — 07/12/2026.
+
+Resumo do projeto: objetivo, requisitos, telas previstas, parâmetros de avaliação e pontos de alinhamento.
 
 ## Rodar
 
 ```bash
-cd central-clawus
+cd painel-interno
 npm install
 npm run dev
 ```
@@ -19,7 +21,3 @@ Abre [http://localhost:3000](http://localhost:3000).
 - Setas ou espaço — próximo / anterior
 - `O` — visão de todos os tópicos
 - `F` — tela cheia
-
-## Recorte do plano
-
-Só entra o que já tem fonte e dono. Modelo / dataset fica para depois, quando o painel já for hábito semanal.
