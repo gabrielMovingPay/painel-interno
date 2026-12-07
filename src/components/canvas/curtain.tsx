@@ -5,7 +5,7 @@ import { Fog } from "./fog";
 import { Shapes } from "./shapes";
 
 function Logo({ size = "md" }: { size?: "sm" | "md" }) {
-  const h = size === "sm" ? "h-9" : "h-[72px]";
+  const h = size === "sm" ? "h-12" : "h-[120px]";
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
